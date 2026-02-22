@@ -1,0 +1,64 @@
+# ============================================================
+# LLM Agent Showcase — Requirements
+# ============================================================
+# Install all: pip install -r requirements.txt
+# ============================================================
+
+# ── Core LLM Providers ──────────────────────────────────────
+openai>=1.35.0              # OpenAI (paid) – GPT-4o, GPT-4-turbo
+groq>=0.9.0                 # Groq (open source) – Llama 3.3, Mixtral
+
+# ── Optional Providers ───────────────────────────────────────
+anthropic>=0.31.0           # Anthropic – Claude 3.5 Sonnet
+google-generativeai>=0.7.0  # Google ADK – Gemini 1.5 Pro
+requests>=2.31.0            # Ollama (local) via REST
+
+# ── Data Validation & Structured Output ─────────────────────
+pydantic>=2.7.0             # Data validation / structured output
+
+# ── Vector / Semantic Memory ─────────────────────────────────
+chromadb>=0.5.0             # Local vector store for semantic memory
+
+# ── HTTP & Data ──────────────────────────────────────────────
+httpx>=0.27.0               # Async HTTP client
+aiohttp>=3.9.0              # Async HTTP (alternative)
+
+# ── Numeric / ML ─────────────────────────────────────────────
+numpy>=1.26.0               # Numerical computing
+pandas>=2.2.0               # Data manipulation
+scikit-learn>=1.4.0         # Traditional ML (for reranking baselines)
+
+# ── Financial Data (Trading Agent) ───────────────────────────
+yfinance>=0.2.40            # Real market data (optional, replace mock)
+# alpaca-trade-api>=3.0.0   # Alpaca brokerage API (optional)
+
+# ── Web Search (Deep Research Agent) ─────────────────────────
+# tavily-python>=0.3.0      # Tavily search API (recommended)
+# serpapi>=0.1.5            # SerpAPI (alternative)
+# duckduckgo-search>=5.3.0  # Free DDG search (no API key needed)
+
+# ── Document Parsing (Resume Screening) ──────────────────────
+pypdf2>=3.0.0               # PDF parsing
+python-docx>=1.1.0          # DOCX parsing
+pdfminer.six>=20221105      # Advanced PDF text extraction
+
+# ── API & Server (for deployment) ────────────────────────────
+fastapi>=0.111.0            # API server
+uvicorn[standard]>=0.30.0   # ASGI server
+python-dotenv>=1.0.0        # .env file support
+
+# ── Async & Concurrency ──────────────────────────────────────
+asyncio-throttle>=1.0.2     # Rate limiting for async calls
+
+# ── Observability / Tracing ──────────────────────────────────
+# langsmith>=0.1.0          # LangSmith tracing (optional)
+# phoenix-otel>=4.0.0       # Arize Phoenix (optional)
+
+# ── Testing ──────────────────────────────────────────────────
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+
+# ── Dev utilities ─────────────────────────────────────────────
+python-dotenv>=1.0.0
+rich>=13.7.0                # Beautiful terminal output
+typer>=0.12.0               # CLI helpers

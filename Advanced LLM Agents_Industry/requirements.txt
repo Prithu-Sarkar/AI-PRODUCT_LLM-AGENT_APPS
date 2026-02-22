@@ -1,0 +1,71 @@
+# ============================================================
+# Enterprise LLM Agents — Requirements
+# All 6 agents: Customer Support, Sales, Legal, Ops, Reception, Market Intel
+# ============================================================
+# Install: pip install -r requirements.txt
+# ============================================================
+
+# ── Core LLM Providers ───────────────────────────────────────
+openai>=1.35.0          # GPT-4o — tool-use, reasoning, JSON mode
+anthropic>=0.31.0       # Claude — conversational, compliance, summarization
+groq>=0.9.0             # Llama 3.3 — fast, local-safe, free tier
+
+# ── Data Validation ──────────────────────────────────────────
+pydantic>=2.7.0         # Schema validation for structured outputs
+
+# ── Document Processing (Legal Agent) ────────────────────────
+pypdf2>=3.0.0           # PDF text extraction
+pdfplumber>=0.11.0      # Advanced PDF parsing (tables, layout)
+python-docx>=1.1.0      # DOCX reading and redline generation
+
+# ── HTTP / API Integration ───────────────────────────────────
+httpx>=0.27.0           # Async HTTP client
+requests>=2.31.0        # Sync HTTP (CRM, calendar integrations)
+
+# ── Database / Storage ───────────────────────────────────────
+chromadb>=0.5.0         # Vector store for semantic memory (optional)
+
+# ── API Server (deployment) ──────────────────────────────────
+fastapi>=0.111.0        # REST API wrapper for all agents
+uvicorn[standard]>=0.30.0  # ASGI server
+
+# ── Environment ───────────────────────────────────────────────
+python-dotenv>=1.0.0    # Load .env API keys
+
+# ── Async / Concurrency ──────────────────────────────────────
+aiohttp>=3.9.0          # Async HTTP for parallel signal ingestion (Market Intel)
+
+# ── Scheduling (Production) ──────────────────────────────────
+# apscheduler>=3.10.0   # In-process cron scheduler
+# celery>=5.3.0         # Distributed task queue
+# redis>=5.0.0          # Celery broker / cache
+
+# ── CRM Integrations (Production) ────────────────────────────
+# salesforce-api>=0.1.0        # Salesforce REST API
+# simple-salesforce>=1.12.0    # Salesforce Python client
+# zenpy>=2.0.0                 # Zendesk API client
+
+# ── Calendar Integrations (Production) ───────────────────────
+# google-auth>=2.29.0          # Google Calendar auth
+# google-api-python-client     # Google Calendar API
+# O365>=2.0.0                  # Microsoft 365 / Outlook calendar
+
+# ── Notifications (Production) ────────────────────────────────
+# slack-sdk>=3.27.0            # Slack alerts
+# sendgrid>=6.11.0             # Email notifications
+# twilio>=8.0.0                # SMS / Voice (Reception Agent)
+
+# ── Voice / Phone (Reception Agent, Production) ───────────────
+# deepgram-sdk>=3.0.0          # Speech-to-text (phone calls)
+# elevenlabs>=1.0.0            # Text-to-speech (voice responses)
+
+# ── Market Intelligence (Production) ─────────────────────────
+# newsapi-python>=0.2.7        # NewsAPI.org for live articles
+# tavily-python>=0.3.0         # Tavily AI search API
+
+# ── Testing ──────────────────────────────────────────────────
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+
+# ── Utilities ─────────────────────────────────────────────────
+rich>=13.7.0            # Terminal formatting for demo output
